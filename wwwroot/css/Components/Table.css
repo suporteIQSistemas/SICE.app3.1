@@ -1,8 +1,19 @@
-﻿th.bg-light {
-    color: #495057;
-    background-color: #e9ecef !important;
+﻿/* Cabeçalho escuro (padrão das tabelas: th.bg-dark / th.border-dark) */
+th.bg-dark {
+    color: #fff;
+    background-color: var(--cor-tabela-cabecalho) !important;
+}
+
+th.border-dark {
+    border-color: var(--cor-tabela-cabecalho-borda) !important;
+}
+
+/* Cabeçalho claro (th.bg-light / th.border-light) */
+th.bg-light {
+    color: var(--cor-tabela-cabecalho-claro-texto);
+    background-color: var(--cor-tabela-cabecalho-claro) !important;
 }
 
 th.border-light {
-    border-color: #dee2e6;
+    border-color: var(--cor-tabela-cabecalho-claro-borda);
 }

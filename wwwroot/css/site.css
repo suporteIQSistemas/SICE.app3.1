@@ -13,26 +13,136 @@
 @import url('Components/NavTab.css') screen;
 @import url('Components/Table.css') screen;
 
+/* ===== Tema ===== */
+:root {
+    --cor-principal: #1b6ec2;
+    --cor-principal-hover: #1861ac;
+    --cor-principal-sombra: rgba(27, 110, 194, .5);
+    --cor-link: #0366d6;
+    --sidebar-fundo: linear-gradient(180deg, rgb(5, 39, 103) 0%, #302c2c 70%);
+    --cor-sidebar: #343a40; /* mesma cor do bg-dark */
+    --sidebar-item-ativo: #dc3545; /* mesma cor do text-danger */
+    /* Ícones simples (ex.: InputSearch) */
+    --cor-icone: #212529; /* mesma cor de texto do .btn */
+    /* Fundo genérico do tema (.bg-tema) */
+    --cor-fundo-tema: #343a40; /* mesma cor do bg-dark */
+    /* Tabelas (Components/Table.css) */
+    --cor-tabela-cabecalho: #343a40;
+    --cor-tabela-cabecalho-borda: #343a40;
+    --cor-tabela-cabecalho-claro: #e9ecef;
+    --cor-tabela-cabecalho-claro-texto: #495057;
+    --cor-tabela-cabecalho-claro-borda: #dee2e6;
+}
+
+/* Tema aplicado quando idApiSincronizarTransacoes estiver configurado */
+.tema-gerencial {
+    /* Paleta marsala */
+    --cor-principal: #955251;
+    --cor-principal-hover: #7d4342;
+    --cor-principal-sombra: rgba(149, 82, 81, .5);
+    --cor-link: #955251;
+    --sidebar-fundo: linear-gradient(180deg, #5c2a2a 0%, #302c2c 70%);
+    --cor-sidebar: #5c2a2a;
+    --sidebar-item-ativo: #f5c6a5; /* pêssego claro: vermelho sobre marsala fica com pouco contraste */
+    /* Ícones simples (ex.: InputSearch) */
+    --cor-icone: #955251;
+    /* Fundo genérico do tema (.bg-tema) */
+    --cor-fundo-tema: #5c2a2a;
+    /* Tabelas (Components/Table.css) */
+    --cor-tabela-cabecalho: #5c2a2a;
+    --cor-tabela-cabecalho-borda: #5c2a2a;
+    --cor-tabela-cabecalho-claro: #f3e6e6;
+    --cor-tabela-cabecalho-claro-texto: #5c2a2a;
+    --cor-tabela-cabecalho-claro-borda: #e3cccc;
+}
+
+/* Wrapper do tema: não gera caixa no layout, mas repassa as variáveis aos filhos */
+.tema-wrapper {
+    display: contents;
+}
+
+/* Sidebar (SideBar.razor) */
+.bg-sidebar {
+    background-color: var(--cor-sidebar) !important;
+}
+
+.sidebar-item-ativo {
+    color: var(--sidebar-item-ativo) !important;
+}
+
+/* CSS Base */
 html, body {
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
     height: auto !important;
 }
 
 a, .btn-link {
-    color: #0366d6;
+    color: var(--cor-link);
 }
 
-.btn-primary {
+/* Botões e utilitários do Bootstrap com a cor do tema */
+.btn-primary,
+.btn-primary:disabled,
+.btn-primary.disabled {
     color: #fff;
-    background-color: #1b6ec2;
-    border-color: #1861ac;
+    background-color: var(--cor-principal);
+    border-color: var(--cor-principal);
+}
+
+    .btn-primary:hover,
+    .btn-primary:not(:disabled):not(.disabled):active,
+    .btn-primary:not(:disabled):not(.disabled).active {
+        color: #fff;
+        background-color: var(--cor-principal-hover);
+        border-color: var(--cor-principal-hover);
+    }
+
+        .btn-primary:focus,
+        .btn-primary.focus,
+        .btn-primary:not(:disabled):not(.disabled):active:focus {
+            box-shadow: 0 0 0 .2rem var(--cor-principal-sombra);
+        }
+
+.btn-outline-primary {
+    color: var(--cor-principal);
+    border-color: var(--cor-principal);
+}
+
+    .btn-outline-primary:hover {
+        color: #fff;
+        background-color: var(--cor-principal);
+        border-color: var(--cor-principal);
+    }
+
+.bg-primary {
+    background-color: var(--cor-principal) !important;
+}
+
+.text-primary {
+    color: var(--cor-principal) !important;
+}
+
+.border-primary {
+    border-color: var(--cor-principal) !important;
+}
+
+/* Cor de ícones em botões simples (sem cor do Bootstrap).
+   !important porque o .btn:hover do Bootstrap redefine a cor do texto */
+.text-tema {
+    color: var(--cor-icone) !important;
+}
+
+/* Fundo na cor do tema, para substituir o bg-dark em elementos que devem acompanhar o tema */
+.bg-tema {
+    color: #fff;
+    background-color: var(--cor-fundo-tema) !important;
 }
 
 app {
     position: relative;
     display: flex;
     flex-direction: column;
-    height: 100%!important;
+    height: 100% !important;
 }
 
 .top-row {
@@ -43,76 +153,76 @@ app {
 
 .main {
     flex: 1;
-    height: 100%!important;
-}
-
-.main .top-row {
-    background-color: #f7f7f7;
-    border-bottom: 1px solid #d6d5d5;
-    justify-content: flex-end;
-}
-
-.main .top-row > a, .main .top-row .btn-link {
-    white-space: nowrap;
-    margin-left: 1.5rem;
-}
-
-.main .top-row a:first-child {
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.sidebar {
-    background-image: linear-gradient(180deg, rgb(5, 39, 103) 0%, #302c2c 70%);
     height: 100% !important;
 }
 
-.sidebar .top-row {
-    background-color: rgba(0,0,0,0.4);
+    .main .top-row {
+        background-color: #f7f7f7;
+        border-bottom: 1px solid #d6d5d5;
+        justify-content: flex-end;
+    }
+
+        .main .top-row > a, .main .top-row .btn-link {
+            white-space: nowrap;
+            margin-left: 1.5rem;
+        }
+
+        .main .top-row a:first-child {
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+.sidebar {
+    background-image: var(--sidebar-fundo);
+    height: 100% !important;
 }
 
-.sidebar .navbar-brand {
-    font-size: 1.1rem;
-}
+    .sidebar .top-row {
+        background-color: rgba(0,0,0,0.4);
+    }
 
-.sidebar .oi {
-    width: 2rem;
-    font-size: 1.1rem;
-    vertical-align: text-top;
-    top: -2px;
-}
+    .sidebar .navbar-brand {
+        font-size: 1.1rem;
+    }
 
-.sidebar .nav-item {
-    font-size: 0.9rem;
-    padding-bottom: 0.5rem;
-}
+    .sidebar .oi {
+        width: 2rem;
+        font-size: 1.1rem;
+        vertical-align: text-top;
+        top: -2px;
+    }
 
-.sidebar .nav-item:first-of-type {
-    padding-top: 1rem;
-}
+    .sidebar .nav-item {
+        font-size: 0.9rem;
+        padding-bottom: 0.5rem;
+    }
 
-.sidebar .nav-item:last-of-type {
-    padding-bottom: 1rem;
-}
+        .sidebar .nav-item:first-of-type {
+            padding-top: 1rem;
+        }
 
-.sidebar .nav-item a {
-    color: #d7d7d7;
-    border-radius: 4px;
-    height: 3rem;
-    display: flex;
-    align-items: center;
-    line-height: 3rem;
-}
+        .sidebar .nav-item:last-of-type {
+            padding-bottom: 1rem;
+        }
 
-.sidebar .nav-item a.active {
-    background-color: rgba(255,255,255,0.25);
-    color: white;
-}
+        .sidebar .nav-item a {
+            color: #d7d7d7;
+            border-radius: 4px;
+            height: 3rem;
+            display: flex;
+            align-items: center;
+            line-height: 3rem;
+        }
 
-.sidebar .nav-item a:hover {
-    background-color: rgba(255,255,255,0.1);
-    color: white;
-}
+            .sidebar .nav-item a.active {
+                background-color: rgba(255,255,255,0.25);
+                color: white;
+            }
+
+            .sidebar .nav-item a:hover {
+                background-color: rgba(255,255,255,0.1);
+                color: white;
+            }
 
 .content {
     padding-top: 1.1rem;
@@ -124,7 +234,7 @@ app {
 
 .navbar-collapse {
     overflow: hidden;
-    height: 100%!important;
+    height: 100% !important;
 }
 
 .valid.modified:not([type=checkbox]) {
@@ -151,12 +261,12 @@ app {
     z-index: 1000;
 }
 
-#blazor-error-ui .dismiss {
-    cursor: pointer;
-    position: absolute;
-    right: 0.75rem;
-    top: 0.5rem;
-}
+    #blazor-error-ui .dismiss {
+        cursor: pointer;
+        position: absolute;
+        right: 0.75rem;
+        top: 0.5rem;
+    }
 
 .modal-container-md {
     width: 70% !important;
@@ -182,7 +292,7 @@ thead th {
     position: sticky;
     top: 0;
     z-index: 1;
-    background-color: #343a40 !important;
+    background-color: var(--cor-tabela-cabecalho) !important;
     opacity: 1;
 }
 
@@ -190,6 +300,7 @@ thead th {
     z-index: 1500 !important;
 }
 
+/* Media screen */
 @media (max-width: 767.98px) {
     .main .top-row:not(.auth) {
         display: none;
@@ -240,6 +351,7 @@ thead th {
         width: 30% !important;
     }
 }
+
 @media screen and (min-width: 1250px) {
     .modal-container-md {
         width: 30% !important;
