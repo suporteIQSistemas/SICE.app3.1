@@ -339,12 +339,12 @@ function saveFile(printPage, type) {
 
 /* FORMATAÇÃO PADRÃO */
 function campoObrigatorio() {
-    $('.alert-obrigatorio').removeClass('text-danger animated fadeInRight');
+    $('.alert-obrigatorio').removeClass('text-danger animate__fadeInRight');
     alert("Por favor preencha os campos obrigatórios!");
-    $('.alert-obrigatorio').text(' * Campo obrigatório').addClass('text-danger animated fadeInRight');
+    $('.alert-obrigatorio').text(' * Campo obrigatório').addClass('text-danger animate__fadeInRight');
 }
 function campoObrigatorioClear() {
-    $('.alert-obrigatorio').text('').removeClass('text-danger animated fadeInRight');
+    $('.alert-obrigatorio').text('').removeClass('text-danger animate__fadeInRight');
 }
 function enviarEmail(funcao) {
     switch (funcao) {
